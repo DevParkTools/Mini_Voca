@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#4f6bff">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="img/icon192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="게임으로 외우는 가벼운 영단어 앱. 암기 카드, 리콜, 스펠, 디펜스 게임과 날짜 기반 복습.">
@@ -15,10 +15,12 @@
 <meta property="og:title" content="VOCA LOOP · 게임으로 외우는 영단어">
 <meta property="og:description" content="카드로 외우고, 게임으로 굳히고, 날짜 기반 복습으로 오래 기억해요.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="VOCA LOOP · 게임으로 외우는 영단어">
 <meta name="twitter:description" content="카드로 외우고, 게임으로 굳히고, 날짜 기반 복습으로 오래 기억해요.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f6bff'/%3E%3Cstop offset='1' stop-color='%237a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M140 150L256 372L372 150' fill='none' stroke='white' stroke-width='56' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="img/icon192.png">
+<meta property="og:image" content="https://devparktools.github.io/Mini_Voca/img/og.jpg">
+<meta name="twitter:image" content="https://devparktools.github.io/Mini_Voca/img/og.jpg">
 <title>VOCA LOOP · 게임으로 외우는 영단어</title>
 <style>
 :root{--bg:#f3f5fb;--panel:#ffffff;--panel2:#eef1fb;--line:#e0e5f5;--text:#1f2440;--sub:#7b82a6;--accent:#4f6bff;--accent2:#7a5cff;--good:#19c37d;--bad:#ff5470;--warn:#ffc533;--shadow:0 10px 30px rgba(79,107,255,.16)}
@@ -193,6 +195,17 @@ nav button{padding:6px 0;font-size:13px}
 @keyframes dmg{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:inset 0 0 60px rgba(255,84,112,.7),var(--shadow)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #onb{align-items:safe center}@media (max-height:520px){.onbBox .lg{width:44px;height:44px;font-size:24px;margin-bottom:6px}.onbBox p{margin:4px 0 8px}.onbBox h3{margin:8px 0 4px}.onbBox .btn{margin-top:10px}}
+.lg{background:url(img/icon192.png) center/cover no-repeat;color:transparent}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:12px}
+nav button img{width:26px;height:26px;transition:transform .25s}
+nav button.on img{transform:scale(1.15);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.star{width:1.2em;height:1.2em;color:transparent;background:url(img/staroff.webp) center/contain no-repeat}
+.star.on{color:transparent;background-image:url(img/star.webp);text-shadow:none;filter:drop-shadow(0 4px 10px rgba(255,197,51,.6))}
+#hp{display:flex;gap:2px}
+#hp img{width:20px;height:20px}
+.hero{display:block;width:min(100%,260px);aspect-ratio:64/42;margin:0 auto 6px}
+@media (max-height:620px){.hero{width:150px}}
+@media (max-height:520px){nav button{flex-direction:row;justify-content:center;gap:4px;padding:4px 0}nav button img{width:18px;height:18px}.hero{width:100px}#hp img{width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -203,11 +216,11 @@ nav button{padding:6px 0;font-size:13px}
 </header>
 <nav id="nav">
 <i id="navInd"></i>
-<button data-tab="study" class="on">학습</button>
-<button data-tab="game">게임</button>
-<button data-tab="words">단어장</button>
-<button data-tab="stats">통계</button>
-<button data-tab="settings">설정</button>
+<button data-tab="study" class="on"><img src="img/nav_study.webp" alt="">학습</button>
+<button data-tab="game"><img src="img/nav_game.webp" alt="">게임</button>
+<button data-tab="words"><img src="img/nav_words.webp" alt="">단어장</button>
+<button data-tab="stats"><img src="img/nav_stats.webp" alt="">통계</button>
+<button data-tab="settings"><img src="img/nav_settings.webp" alt="">설정</button>
 </nav>
 
 <section id="tab-study">
@@ -385,7 +398,7 @@ nav button{padding:6px 0;font-size:13px}
 </div>
 <div id="onb" hidden>
 <div class="onbBox">
-<div class="lg">V</div>
+<img class="hero" src="img/hero.webp" alt="">
 <h2>VOCA LOOP</h2>
 <p>외우고, 게임으로 굳히는 영단어</p>
 <h3>무엇을 외울까요?</h3>
@@ -1083,6 +1096,29 @@ for(let i=0;i<ST_N;i++)stars.push({x:0,y:0,s:1,sp:5});
 let W=300,H=300,dpr=1,bgGrad=null;
 let running=false,paused=false,raf=0,lastT=0,ts=0,hp=5,hpMax=5,score=0,combo=0,kills=0,level=1,spawnT=0,shake=0,recoil=0,tAng=-Math.PI/2;
 let target=null,correctKo='',fxT=0,fxX=0,fxY=0,fxOk=true;
+function sprite(name){
+  const im=new Image();
+  im.onload=()=>{if(!running&&!paused)drawIdle();};
+  im.src='img/'+name+'.webp';
+  return im;
+}
+function ready(im){return im.complete&&im.naturalWidth>0;}
+const imSpace=sprite('space'),imBase=sprite('base'),imBarrel=sprite('barrel'),imBoom=sprite('boom');
+const imPods=[];
+for(let i=0;i<ENEMY_COL.length;i++)imPods.push(sprite('pod'+i));
+const BM_N=4,BM_T=0.32;
+const booms=[];
+for(let i=0;i<BM_N;i++)booms.push({t:0,x:0,y:0});
+const HEART_ON='img/heart.webp',HEART_OFF='img/heartoff.webp';
+const hearts=[];
+function boom(x,y){
+  for(let i=0;i<BM_N;i++){
+    const b=booms[i];
+    if(b.t>0)continue;
+    b.t=BM_T;b.x=x;b.y=y;
+    return;
+  }
+}
 
 function resize(){
   const r=stage.getBoundingClientRect();
@@ -1105,7 +1141,18 @@ function resize(){
 window.addEventListener('resize',()=>{resize();if(!running)drawIdle();});
 
 function setHud(){
-  hpEl.textContent='❤'.repeat(Math.max(0,hp))+'♡'.repeat(Math.max(0,hpMax-hp));
+  while(hearts.length<hpMax){
+    const h=document.createElement('img');
+    h.alt='';
+    hpEl.appendChild(h);
+    hearts.push(h);
+  }
+  for(let i=0;i<hearts.length;i++){
+    const h=hearts[i];
+    h.hidden=i>=hpMax;
+    const src=i<hp?HEART_ON:HEART_OFF;
+    if(h.getAttribute('src')!==src)h.src=src;
+  }
   scoreEl.textContent='점수 '+score+(combo>1?' · '+combo+'콤보':'');
 }
 
@@ -1219,6 +1266,7 @@ function startGame(){
   resize();
   for(let i=0;i<MAX_E;i++)enemies[i].alive=false;
   for(let i=0;i<GP_N;i++)gp[i].a=false;
+  for(let i=0;i<BM_N;i++)booms[i].t=0;
   for(let i=0;i<FT_N;i++)fts[i].a=false;
   firstGame=!state.tut.game;
   $('oExtra').hidden=true;
@@ -1320,6 +1368,7 @@ function choose(text){
     recoil=9;
     burst(dxp,e.y,ENEMY_COL[e.word.box-1]||'#fff',22);
     burst(dxp,e.y,'#ffffff',8);
+    boom(dxp,e.y);
     floatText(dxp,e.y-20,'+'+gain,'#7bd88f');
     sfx('boom');
     if(combo>=3&&combo%3===0){floatText(W/2,H*0.3,'COMBO x'+combo,'#ffc533');sfx('combo');}
@@ -1369,6 +1418,7 @@ function update(dt){
       applyResult(e.word,false,true);
       hp--;combo=0;shake=0.3;
       burst(ex(e),baseY,'#ff5470',18);
+      boom(ex(e),baseY);
       floatText(ex(e),baseY-24,'-1','#ff5470');
       sfx('hurt');
       retrigger(hpEl,'hurt');
@@ -1395,6 +1445,7 @@ function update(dt){
     f.y-=45*dt;f.life-=dt;
     if(f.life<=0)f.a=false;
   }
+  for(let i=0;i<BM_N;i++)if(booms[i].t>0)booms[i].t-=dt;
   if(fxT>0)fxT-=dt;
   if(shake>0)shake-=dt;
   if(recoil>0)recoil=Math.max(0,recoil-60*dt);
@@ -1419,6 +1470,11 @@ function roundRect(x,y,w,h,r){
 function drawBg(){
   ctx.fillStyle=bgGrad||'#12163a';
   ctx.fillRect(0,0,W,H);
+  if(ready(imSpace)){
+    const k=Math.max(W/imSpace.naturalWidth,(H-44)/imSpace.naturalHeight);
+    const dw=imSpace.naturalWidth*k,dh=imSpace.naturalHeight*k;
+    ctx.drawImage(imSpace,(W-dw)/2,H-44-dh,dw,dh);
+  }
   ctx.fillStyle='#ffffff';
   for(let i=0;i<ST_N;i++){
     const s=stars[i];
@@ -1439,6 +1495,15 @@ function drawBase(){
   ctx.beginPath();ctx.moveTo(0,by);ctx.lineTo(W,by);ctx.stroke();
   ctx.setLineDash([]);
   ctx.globalAlpha=1;
+  if(ready(imBase)&&ready(imBarrel)){
+    ctx.drawImage(imBase,W/2-46,by-31.6,92,55.2);
+    ctx.save();
+    ctx.translate(W/2,by);
+    ctx.rotate(tAng);
+    ctx.drawImage(imBarrel,-6-recoil,-10,48,20);
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.translate(W/2,by);
   ctx.rotate(tAng);
@@ -1475,14 +1540,30 @@ function draw(){
     ctx.lineWidth=2;
     ctx.beginPath();ctx.moveTo(x-8,e.y-20);ctx.lineTo(x-8,e.y-44);ctx.moveTo(x+8,e.y-20);ctx.lineTo(x+8,e.y-36);ctx.stroke();
     ctx.globalAlpha=1;
-    if(isT){ctx.shadowColor=col;ctx.shadowBlur=16;}
-    roundRect(x-e.tw/2,e.y-19,e.tw,38,14);
-    ctx.fillStyle='#232a66';
-    ctx.fill();
-    ctx.lineWidth=isT?3:2;
-    ctx.strokeStyle=isT?'#ffc533':col;
-    ctx.stroke();
-    ctx.shadowBlur=0;
+    const pod=imPods[e.word.box-1];
+    if(pod&&ready(pod)){
+      const dw=e.tw+18,l=x-dw/2,t=e.y-21;
+      ctx.drawImage(pod,0,0,64,112,l,t,24,42);
+      ctx.drawImage(pod,64,0,256,112,l+23.5,t,dw-47,42);
+      ctx.drawImage(pod,320,0,64,112,l+dw-24,t,24,42);
+      if(isT){
+        ctx.shadowColor='#ffc533';ctx.shadowBlur=16;
+        roundRect(l,t,dw,42,21);
+        ctx.lineWidth=3;
+        ctx.strokeStyle='#ffc533';
+        ctx.stroke();
+        ctx.shadowBlur=0;
+      }
+    }else{
+      if(isT){ctx.shadowColor=col;ctx.shadowBlur=16;}
+      roundRect(x-e.tw/2,e.y-19,e.tw,38,14);
+      ctx.fillStyle='#232a66';
+      ctx.fill();
+      ctx.lineWidth=isT?3:2;
+      ctx.strokeStyle=isT?'#ffc533':col;
+      ctx.stroke();
+      ctx.shadowBlur=0;
+    }
     ctx.fillStyle='#ffffff';
     ctx.fillText(e.word.en,x,e.y+1);
   }
@@ -1503,6 +1584,15 @@ function draw(){
     ctx.globalAlpha=p.life/p.max;
     ctx.fillStyle=p.c;
     ctx.fillRect(p.x,p.y,p.s,p.s);
+  }
+  if(ready(imBoom)){
+    for(let i=0;i<BM_N;i++){
+      const bm=booms[i];
+      if(bm.t<=0)continue;
+      const k=1-bm.t/BM_T,sz=50+90*k;
+      ctx.globalAlpha=1-k*k;
+      ctx.drawImage(imBoom,bm.x-sz/2,bm.y-sz/2,sz,sz);
+    }
   }
   ctx.globalAlpha=1;
   ctx.font='800 20px sans-serif';

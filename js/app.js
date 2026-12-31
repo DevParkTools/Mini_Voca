@@ -1936,7 +1936,7 @@ $('onbGo').addEventListener('click',()=>{
 load();
 applySettingsUI();
 showTab('study');
-if(!state.onb)showOnb();
+if(!state.onb){state.onb=true;save();}
 
 function backupNag(){
   if(!state.tut.done)return;
